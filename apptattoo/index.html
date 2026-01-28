@@ -1,0 +1,96 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="it"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;title&gt;InkFlow Ultimate&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;link href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;style&gt;</span></p>
+<p class="p1"><span class="s1">        body { background-color: black; color: white; font-family: sans-serif; }</span></p>
+<p class="p1"><span class="s1">        .gold-glow { border: 1px solid #1a1a1a; transition: all 0.5s ease; }</span></p>
+<p class="p1"><span class="s1">        .gold-glow:hover { box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); border-color: #D4AF37; }</span></p>
+<p class="p1"><span class="s1">    &lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div id="root"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;script type="text/babel"&gt;</span></p>
+<p class="p1"><span class="s1">        const { useState } = React;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        // --- TUA CONFIGURAZIONE ---</span></p>
+<p class="p1"><span class="s1">        const CLOUD_NAME = 'dmzxzjy3b';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">        const UPLOAD_PRESET = 'qwonr5tg';</span></p>
+<p class="p1"><span class="s1">        const ARTIST_PHONE = '393474184010';<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        function App() {</span></p>
+<p class="p1"><span class="s1">            const [step, setStep] = useState(1);</span></p>
+<p class="p1"><span class="s1">            const [formData, setFormData] = useState({</span></p>
+<p class="p1"><span class="s1">                name: '', instagram: '', phone: '', idea: '', dimensions: '', placement: '', images: { reference: '' }</span></p>
+<p class="p1"><span class="s1">            });</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            const handleUpload = async (e) =&gt; {</span></p>
+<p class="p1"><span class="s1">                const file = e.target.files[0];</span></p>
+<p class="p1"><span class="s1">                const data = new FormData();</span></p>
+<p class="p1"><span class="s1">                data.append('file', file);</span></p>
+<p class="p1"><span class="s1">                data.append('upload_preset', UPLOAD_PRESET);</span></p>
+<p class="p1"><span class="s1">                const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, { method: 'POST', body: data });</span></p>
+<p class="p1"><span class="s1">                const result = await res.json();</span></p>
+<p class="p1"><span class="s1">                setFormData({...formData, images: { reference: result.secure_url }});</span></p>
+<p class="p1"><span class="s1">                alert("Foto caricata!");</span></p>
+<p class="p1"><span class="s1">            };</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            const sendWA = () =&gt; {</span></p>
+<p class="p1"><span class="s1">                const msg = `*RICHIESTA TATTOO*%0A👤 Nome: ${formData.name}%0A📸 IG: ${formData.instagram}%0A💡 Idea: ${formData.idea}%0A🖼️ Foto: ${formData.images.reference}`;</span></p>
+<p class="p1"><span class="s1">                window.open(`https://wa.me/${ARTIST_PHONE}?text=${msg}`);</span></p>
+<p class="p1"><span class="s1">            };</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            return (</span></p>
+<p class="p1"><span class="s1">                &lt;div className="min-h-screen flex items-center justify-center p-4 bg-black"&gt;</span></p>
+<p class="p1"><span class="s1">                    &lt;div className="w-full max-w-md bg-zinc-950 border border-zinc-900 rounded-[2rem] p-8 gold-glow"&gt;</span></p>
+<p class="p1"><span class="s1">                        &lt;h1 className="text-2xl font-bold mb-6 text-[#D4AF37]"&gt;INKFLOW &lt;span className="text-white"&gt;ULTIMATE&lt;/span&gt;&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1">                        </span></p>
+<p class="p1"><span class="s1">                        {step === 1 ? (</span></p>
+<p class="p1"><span class="s1">                            &lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1">                                &lt;input className="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-xl text-white" placeholder="Nome" onChange={e =&gt; setFormData({...formData, name: e.target.value})} /&gt;</span></p>
+<p class="p1"><span class="s1">                                &lt;input className="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-xl text-white" placeholder="@Instagram" onChange={e =&gt; setFormData({...formData, instagram: e.target.value})} /&gt;</span></p>
+<p class="p1"><span class="s1">                                &lt;button onClick={() =&gt; setStep(2)} className="w-full bg-white text-black font-bold p-4 rounded-xl"&gt;Continua&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">                            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                        ) : (</span></p>
+<p class="p1"><span class="s1">                            &lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1">                                &lt;textarea className="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-xl text-white h-32" placeholder="Descrivi l'idea..." onChange={e =&gt; setFormData({...formData, idea: e.target.value})} /&gt;</span></p>
+<p class="p1"><span class="s1">                                &lt;div className="border-2 border-dashed border-zinc-800 p-4 rounded-xl text-center"&gt;</span></p>
+<p class="p1"><span class="s1">                                    &lt;input type="file" onChange={handleUpload} className="text-xs text-zinc-500" /&gt;</span></p>
+<p class="p1"><span class="s1">                                &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                                &lt;button onClick={sendWA} className="w-full bg-[#D4AF37] text-black font-bold p-4 rounded-xl"&gt;Invia su WhatsApp&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">                            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                        )}</span></p>
+<p class="p1"><span class="s1">                    &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            );</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        const root = ReactDOM.createRoot(document.getElementById('root'));</span></p>
+<p class="p1"><span class="s1">        root.render(&lt;App /&gt;);</span></p>
+<p class="p1"><span class="s1">    &lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
